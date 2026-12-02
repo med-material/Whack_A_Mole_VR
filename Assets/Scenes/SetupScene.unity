@@ -13600,7 +13600,7 @@ MonoBehaviour:
   m_Camera: {fileID: 798830143}
   m_OriginBaseGameObject: {fileID: 678508906}
   m_CameraFloorOffsetObject: {fileID: 985422834}
-  m_RequestedTrackingOriginMode: 0
+  m_RequestedTrackingOriginMode: 2
   m_CameraYOffset: 1.1176
 --- !u!4 &678508908
 Transform:
@@ -58181,7 +58181,7 @@ MonoBehaviour:
   m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018,
     type: 3}
   m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
+  m_PointerBehavior: 2
   m_CursorLockBehavior: 0
 --- !u!224 &5304403892823399164
 RectTransform:

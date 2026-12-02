@@ -247,13 +247,13 @@ Invoke(nameof(StartGame), 2f);
         {
             {"SessionDuration", gameDuration - currentGameTimeLeft},
             {"SessionState", "Interrupted"},
-            {"ProfileName", props["Name"]},
-            {"Age", props["Age"]},
-            {"Gender", props["Gender"]},
-            {"Handedness", props["Handedness"]},
-            {"InjuryDate", props["InjuryDate"]},
-            {"ProfileGroup", props["Group"]},
-            {"ProfileID", profileManager.GetSelectedProfileId()},
+            {"ProfileName", ProfileValue(props, "Name")},
+            {"Age", ProfileValue(props, "Age")},
+            {"Gender", ProfileValue(props, "Gender")},
+            {"Handedness", ProfileValue(props, "Handedness")},
+            {"InjuryDate", ProfileValue(props, "InjuryDate")},
+            {"ProfileGroup", ProfileValue(props, "Group")},
+            {"ProfileID", profileManager.GetSelectedProfileId() ?? "NULL"},
             {"ParticipantID", participantId},
             {"testID", testId}
         };
@@ -526,13 +526,13 @@ Invoke(nameof(StartGame), 2f);
         Dictionary<string, object> metaLog = new Dictionary<string, object>()
         {
             {"SessionDuration", gameDuration - currentGameTimeLeft},
-            {"ProfileName", props["Name"]},
-            {"Age", props["Age"]},
-            {"Gender", props["Gender"]},
-            {"Handedness", props["Handedness"]},
-            {"InjuryDate", props["InjuryDate"]},
-            {"ProfileGroup", props["Group"]},
-            {"ProfileID", profileManager.GetSelectedProfileId()},
+            {"ProfileName", ProfileValue(props, "Name")},
+            {"Age", ProfileValue(props, "Age")},
+            {"Gender", ProfileValue(props, "Gender")},
+            {"Handedness", ProfileValue(props, "Handedness")},
+            {"InjuryDate", ProfileValue(props, "InjuryDate")},
+            {"ProfileGroup", ProfileValue(props, "Group")},
+            {"ProfileID", profileManager.GetSelectedProfileId() ?? "NULL"},
             {"SessionState", "Finished"},
             {"ParticipantID", participantId},
             {"TestID", testId}
@@ -544,6 +544,15 @@ Invoke(nameof(StartGame), 2f);
             {"GameState", System.Enum.GetName(typeof(GameDirector.GameState), gameState)}
         });
         FinishGame();
+    }
+
+    // No profile is selected when the game runs without a therapist (standalone Android),
+    // so GetSelectedProfileProperties() returns null. Log "NULL" instead of throwing,
+    // which would abort the end-of-game routine and leave the game running forever.
+    private static string ProfileValue(Dictionary<string, string> props, string key)
+    {
+        string value;
+        return props != null && props.TryGetValue(key, out value) ? value : "NULL";
     }
 
     void OnApplicationQuit()
